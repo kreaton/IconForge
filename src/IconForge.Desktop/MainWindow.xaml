@@ -1,0 +1,356 @@
+<Window x:Class="IconForge.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="IconForge: PNG to icons"
+        Width="1140" Height="780" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        AllowDrop="True"
+        PreviewDragOver="OnDragOver"
+        PreviewDrop="OnDrop"
+        UseLayoutRounding="True" Icon="app.ico">
+    <!-- Our own title bar, as in MD LightView: the tools and the window buttons share one blue bar. -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+        <!-- Dark navy at the left, graded to light blue at the right -->
+        <LinearGradientBrush x:Key="TitleBarBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#0A1F44" Offset="0" />
+            <GradientStop Color="#15407F" Offset="0.4" />
+            <GradientStop Color="#2F7BCB" Offset="0.78" />
+            <GradientStop Color="#6CB8F0" Offset="1" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="TitleHover" Color="#26FFFFFF" />
+        <SolidColorBrush x:Key="TitlePressed" Color="#40FFFFFF" />
+
+        <Style x:Key="ToolIcon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+        <!-- A flat white button on the blue bar -->
+        <Style x:Key="TitleButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="7,0" />
+            <Setter Property="Margin" Value="1,0" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="MinWidth" Value="30" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Back" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{StaticResource TitleHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{StaticResource TitlePressed}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Back" Property="Opacity" Value="0.4" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TitleSeparator" TargetType="Rectangle">
+            <Setter Property="Width" Value="1" />
+            <Setter Property="Height" Value="18" />
+            <Setter Property="Margin" Value="7,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Fill" Value="#59FFFFFF" />
+        </Style>
+        <!-- Minimize, maximize and close: full height, like Windows' own -->
+        <Style x:Key="CaptionButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Width" Value="46" />
+            <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Back" Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{StaticResource TitleHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{StaticResource TitlePressed}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Back" Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="#E81123" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="#F1707A" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Each preview: the icon at its display size with a caption underneath. -->
+        <DataTemplate x:Key="PreviewTemplate">
+            <StackPanel Margin="0,0,14,14" VerticalAlignment="Bottom">
+                <Image Source="{Binding Image}"
+                       Width="{Binding DisplaySize}" Height="{Binding DisplaySize}"
+                       RenderOptions.BitmapScalingMode="NearestNeighbor"
+                       SnapsToDevicePixels="True"
+                       HorizontalAlignment="Center" />
+                <Border Background="#CCFFFFFF" CornerRadius="3" Padding="4,1" Margin="0,6,0,0"
+                        HorizontalAlignment="Center">
+                    <TextBlock Text="{Binding Label}" Foreground="#222" FontSize="11" />
+                </Border>
+            </StackPanel>
+        </DataTemplate>
+        <ItemsPanelTemplate x:Key="WrapItems">
+            <WrapPanel />
+        </ItemsPanelTemplate>
+        <DrawingBrush x:Key="Checkerboard" TileMode="Tile" Viewport="0,0,16,16" ViewportUnits="Absolute">
+            <DrawingBrush.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#FFFFFF" Geometry="M0,0 H16 V16 H0 Z" />
+                    <GeometryDrawing Brush="#D9D9D9" Geometry="M0,0 H8 V8 H0 Z M8,8 H16 V16 H8 Z" />
+                </DrawingGroup>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
+    </Window.Resources>
+
+    <DockPanel x:Name="WindowRoot" Background="White">
+        <!-- Title bar: app icon and the tools on the blue bar, the title in the room left to drag the window, window buttons -->
+        <Grid x:Name="TitleBar" DockPanel.Dock="Top" Height="40" Background="{StaticResource TitleBarBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border Width="22" Height="22" Margin="10,0,8,0" CornerRadius="5" Background="White" VerticalAlignment="Center">
+                <Image x:Name="TitleIcon" Width="20" Height="20" RenderOptions.BitmapScalingMode="HighQuality" />
+            </Border>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Style="{StaticResource TitleButton}" ToolTip="Open a PNG (Ctrl+O)" AutomationProperties.Name="Open a PNG" Click="OnBrowse">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource ToolIcon}" Text="&#xE8E5;" />
+                        <TextBlock Text="Open PNG" Margin="7,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource TitleButton}" ToolTip="Export icons (Ctrl+E)" AutomationProperties.Name="Export icons"
+                        IsEnabled="{Binding IsEnabled, ElementName=ExportButton}" Click="OnExport">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource ToolIcon}" Text="&#xEDE1;" />
+                        <TextBlock Text="Export icons" Margin="7,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            <TextBlock Grid.Column="2" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
+                       Foreground="#E6FFFFFF" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12,0"
+                       TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
+            <Button Grid.Column="3" Style="{StaticResource TitleButton}" ToolTip="About IconForge (F1)" Margin="0,0,6,0"
+                    AutomationProperties.Name="About IconForge" Click="About_Click">
+                <TextBlock Style="{StaticResource ToolIcon}" Text="&#xE946;" />
+            </Button>
+            <StackPanel Grid.Column="4" Orientation="Horizontal">
+                <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="Minimize_Click"
+                        ToolTip="Minimize" AutomationProperties.Name="Minimize" />
+                <Button x:Name="MaximizeButton" Style="{StaticResource CaptionButton}" Content="&#xE922;" Click="Maximize_Click"
+                        ToolTip="Maximize" AutomationProperties.Name="Maximize" />
+                <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="CloseWindow_Click"
+                        ToolTip="Close" AutomationProperties.Name="Close" />
+            </StackPanel>
+        </Grid>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="310" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: source and settings -->
+            <DockPanel Grid.Column="0" Background="#F6F6F8">
+                <StackPanel DockPanel.Dock="Bottom" Margin="16,8,16,16">
+                    <Button x:Name="ExportButton" Content="Export icons..." Height="38" FontWeight="SemiBold"
+                            IsEnabled="False" Click="OnExport" />
+                    <TextBlock x:Name="StatusText" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#555" />
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16,8,16,8">
+                        <TextBlock Text="Source" Style="{StaticResource Heading}" />
+                        <Border Height="170" BorderBrush="#BBB" BorderThickness="1" CornerRadius="6"
+                                Background="{StaticResource Checkerboard}">
+                            <Grid>
+                                <Image x:Name="SourceImage" Margin="8" Stretch="Uniform" />
+                                <Border x:Name="DropHint" Background="#F0FFFFFF" CornerRadius="5">
+                                    <TextBlock Text="Drop a PNG here" FontSize="15"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <Button Content="Browse..." Margin="0,8,0,0" Padding="0,4" Click="OnBrowse" />
+                        <TextBlock x:Name="SourceInfo" TextWrapping="Wrap" Margin="0,6,0,0" />
+                        <TextBlock x:Name="SourceWarning" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="#A35200" />
+
+                        <TextBlock Text="Appearance" Style="{StaticResource Heading}" />
+                        <CheckBox x:Name="TrimBox" Content="Trim transparent borders" IsChecked="True"
+                                  Click="OnSettingChanged" />
+                        <TextBlock Text="Non-square images" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="FitBox" SelectedIndex="0" SelectionChanged="OnSettingChanged">
+                            <ComboBoxItem Content="Keep whole image (pad)" />
+                            <ComboBoxItem Content="Fill square (crop)" />
+                        </ComboBox>
+                        <TextBlock Style="{StaticResource FieldLabel}"
+                                   Text="{Binding Value, ElementName=PaddingSlider, StringFormat='Padding: {0:0}%'}" />
+                        <Slider x:Name="PaddingSlider" Minimum="0" Maximum="30" TickFrequency="1"
+                                IsSnapToTickEnabled="True" ValueChanged="OnSettingChanged" />
+                        <CheckBox x:Name="BackgroundBox" Content="Fill background with color" Margin="0,8,0,4"
+                                  Click="OnSettingChanged" />
+                        <TextBox x:Name="BackgroundText" Text="#ffffff" MaxLength="7"
+                                 IsEnabled="{Binding IsChecked, ElementName=BackgroundBox}"
+                                 TextChanged="OnSettingChanged" />
+                        <TextBlock Text="Tile color (Apple and Android icons)" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="TileText" Text="#ffffff" MaxLength="7" TextChanged="OnSettingChanged" />
+
+                        <TextBlock Text="Output" Style="{StaticResource Heading}" />
+                        <CheckBox x:Name="WindowsBox" Content="Windows (app.ico)" IsChecked="True"
+                                  Click="OnSettingChanged" />
+                        <WrapPanel x:Name="SizePanel" Margin="18,6,0,2"
+                                   IsEnabled="{Binding IsChecked, ElementName=WindowsBox}" />
+                        <CheckBox x:Name="SingleBox" Content="Also one .ico per size" Margin="18,0,0,8"
+                                  IsEnabled="{Binding IsChecked, ElementName=WindowsBox}" />
+                        <CheckBox x:Name="WebBox" Content="Web (favicon.ico, PNGs, manifest)" IsChecked="True"
+                                  Click="OnSettingChanged" />
+                        <TextBlock Text="App name" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="AppNameText" Text="My App" TextChanged="OnSettingChanged" />
+                        <TextBlock Text="Web folder URL" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="WebPathText" Text="/" />
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+
+            <!-- Right: previews -->
+            <DockPanel Grid.Column="1">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="16,12,16,8">
+                    <TextBlock Text="Backdrop" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <ComboBox x:Name="BackdropBox" Width="120" SelectedIndex="0"
+                              SelectionChanged="OnBackdropChanged">
+                        <ComboBoxItem Content="Checkerboard" />
+                        <ComboBoxItem Content="Light" />
+                        <ComboBoxItem Content="Dark" />
+                    </ComboBox>
+                    <CheckBox x:Name="MagnifyBox" Content="Magnify small sizes (inspect pixels)"
+                              VerticalAlignment="Center" Margin="18,0,0,0" Click="OnMagnifyChanged" />
+                </StackPanel>
+
+                <TabControl Margin="16,0,16,16">
+                    <TabItem Header="All sizes" Padding="12,4">
+                        <Grid x:Name="SizesBackdrop" Background="{StaticResource Checkerboard}">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="16">
+                                    <Border x:Name="WindowsHeading" Background="#CCFFFFFF" CornerRadius="4"
+                                            Padding="8,3" Margin="0,0,0,12" HorizontalAlignment="Left">
+                                        <TextBlock Text="Windows (app.ico)" FontWeight="SemiBold" Foreground="#222" />
+                                    </Border>
+                                    <ItemsControl x:Name="SizesList"
+                                                  ItemTemplate="{StaticResource PreviewTemplate}"
+                                                  ItemsPanel="{StaticResource WrapItems}" />
+                                    <Border x:Name="WebHeading" Background="#CCFFFFFF" CornerRadius="4"
+                                            Padding="8,3" Margin="0,12,0,12" HorizontalAlignment="Left">
+                                        <TextBlock Text="Web" FontWeight="SemiBold" Foreground="#222" />
+                                    </Border>
+                                    <ItemsControl x:Name="WebList"
+                                                  ItemTemplate="{StaticResource PreviewTemplate}"
+                                                  ItemsPanel="{StaticResource WrapItems}" />
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="In context" Padding="12,4">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="20">
+                                <TextBlock Text="Browser tab" Style="{StaticResource Heading}" />
+                                <WrapPanel>
+                                    <Border Background="#FFFFFF" BorderBrush="#CCC" BorderThickness="1"
+                                            CornerRadius="8,8,0,0" Padding="10,7" Width="220" Margin="0,0,16,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image x:Name="TabLight" Width="16" Height="16" />
+                                            <TextBlock x:Name="TabLightTitle" Margin="8,0,0,0" Foreground="#222" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Background="#35363A" CornerRadius="8,8,0,0" Padding="10,7" Width="220">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image x:Name="TabDark" Width="16" Height="16" />
+                                            <TextBlock x:Name="TabDarkTitle" Margin="8,0,0,0" Foreground="#EEE" />
+                                        </StackPanel>
+                                    </Border>
+                                </WrapPanel>
+
+                                <TextBlock Text="Windows taskbar" Style="{StaticResource Heading}" />
+                                <Border Background="#202020" CornerRadius="8" Padding="14,10"
+                                        HorizontalAlignment="Left">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image x:Name="Taskbar24" Width="24" Height="24" Margin="0,0,20,0" />
+                                        <Image x:Name="Taskbar32" Width="32" Height="32" />
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="Desktop" Style="{StaticResource Heading}" />
+                                <Border Background="#1F6FB2" CornerRadius="8" Padding="14" Width="110"
+                                        HorizontalAlignment="Left">
+                                    <StackPanel>
+                                        <Image x:Name="Desktop48" Width="48" Height="48" />
+                                        <TextBlock x:Name="DesktopTitle" Foreground="White" Margin="0,6,0,0"
+                                                   TextAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="Phone home screen" Style="{StaticResource Heading}" />
+                                <WrapPanel>
+                                    <StackPanel Margin="0,0,28,0">
+                                        <Border x:Name="AppleTile" Width="90" Height="90" CornerRadius="20" />
+                                        <TextBlock Text="iOS" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,28,0">
+                                        <Ellipse x:Name="MaskableCircle" Width="90" Height="90" />
+                                        <TextBlock Text="Android (circle)" HorizontalAlignment="Center"
+                                                   Margin="0,6,0,0" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <Border x:Name="MaskableSquircle" Width="90" Height="90" CornerRadius="28" />
+                                        <TextBlock Text="Android (rounded)" HorizontalAlignment="Center"
+                                                   Margin="0,6,0,0" />
+                                    </StackPanel>
+                                </WrapPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                </TabControl>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Window>

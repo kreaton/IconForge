@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/IconForge.Core/IconForge.Core.csproj" />
+  <Project Path="src/IconForge.Desktop/IconForge.Desktop.csproj" />
+  <Project Path="tests/IconForge.Tests/IconForge.Tests.csproj" />
+</Solution>
