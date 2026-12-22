@@ -25,6 +25,8 @@ The installer isn't code-signed and not many people have downloaded it yet, so e
 
 The [illustrated install guide](https://kreaton.github.io/WindowsApps/#install) shows each step, and also covers [other blockers](https://kreaton.github.io/WindowsApps/#blocked) such as Smart App Control, antivirus and work PCs.
 
+**You only need to install it once: the app updates itself.** It checks for a newer version each time it starts, downloads it in the background and installs it when you close the app.
+
 ## Use
 
 1. Drop a PNG on the window, or choose **Open PNG**. Square, 512 px or larger works best.
