@@ -1,4 +1,4 @@
-# IconForge
+# Icon Forge
 
 [![Release](https://img.shields.io/github/v/release/kreaton/IconForge)](https://github.com/kreaton/IconForge/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -7,11 +7,11 @@
 ![WPF](https://img.shields.io/badge/UI-WPF-lightgrey)
 [![GitHub stars](https://img.shields.io/github/stars/kreaton/IconForge?style=flat&logo=github&color=yellow)](https://github.com/kreaton/IconForge/stargazers)
 
-⭐ If IconForge earns a place on your machine, [star it on GitHub](https://github.com/kreaton/IconForge). It's free, made by one developer, and stars are how other people find it. I'd also be grateful if you <a href="https://www.buymeacoffee.com/phejndorf"><img src="https://img.shields.io/badge/buy%20me%20a%20coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black" alt="buy me a coffee ☕" align="top"></a> to show your appreciation.
+⭐ If Icon Forge earns a place on your machine, [star it on GitHub](https://github.com/kreaton/IconForge). It's free, made by one developer, and stars are how other people find it. I'd also be grateful if you <a href="https://www.buymeacoffee.com/phejndorf"><img src="https://img.shields.io/badge/buy%20me%20a%20coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black" alt="buy me a coffee ☕" align="top"></a> to show your appreciation.
 
 ⬇️ **[Download the installer](https://github.com/kreaton/IconForge/releases/latest/download/IconForge-win-Setup.exe)** · [How to install](#install)
 
-![IconForge with a sailing-boat logo shown in every Windows and web icon size](images/screenshot.png)
+![Icon Forge with a sailing-boat logo shown in every Windows and web icon size](images/screenshot.png)
 
 **One PNG in, a full icon set for Windows and the web out.**
 
@@ -132,7 +132,7 @@ This project is distributed under the terms of the [MIT License](LICENSE).
 <!-- notices:start -->
 ### Independent development
 
-IconForge is an independent, personal project developed by Per Hejndorf. It is not affiliated with, endorsed by or sponsored by Microsoft, Apple, Google or any other rights holder. Product names and logos are trademarks of their respective owners and are used only to identify the platforms the icons are made for.
+Icon Forge is an independent, personal project developed by Per Hejndorf. It is not affiliated with, endorsed by or sponsored by Microsoft, Apple, Google or any other rights holder. Product names and logos are trademarks of their respective owners and are used only to identify the platforms the icons are made for.
 
 ### Third-party notices and asset provenance
 

@@ -1,7 +1,7 @@
 <Window x:Class="IconForge.Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="IconForge: PNG to icons"
+        Title="Icon Forge: PNG to icons"
         Width="1140" Height="780" MinWidth="900" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         AllowDrop="True"
@@ -170,8 +170,8 @@
             <TextBlock Grid.Column="2" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
                        Foreground="#E6FFFFFF" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12,0"
                        TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
-            <Button Grid.Column="3" Style="{StaticResource TitleButton}" ToolTip="About IconForge (F1)" Margin="0,0,6,0"
-                    AutomationProperties.Name="About IconForge" Click="About_Click">
+            <Button Grid.Column="3" Style="{StaticResource TitleButton}" ToolTip="About Icon Forge (F1)" Margin="0,0,6,0"
+                    AutomationProperties.Name="About Icon Forge" Click="About_Click">
                 <TextBlock Style="{StaticResource ToolIcon}" Text="&#xE946;" />
             </Button>
             <StackPanel Grid.Column="4" Orientation="Horizontal">

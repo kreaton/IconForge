@@ -13,7 +13,7 @@ Set-Location -Path $PSScriptRoot
 $ErrorActionPreference = 'Stop'
 
 $AppName = "IconForge"
-$Title = "IconForge"
+$Title = "Icon Forge"
 $RepoUrl = "https://github.com/kreaton/IconForge"
 $PublishDir = ".\publish"
 $ReleasesDir = ".\Releases"

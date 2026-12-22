@@ -6,8 +6,8 @@
     <UseWPF>true</UseWPF>
     <RootNamespace>IconForge.Desktop</RootNamespace>
     <AssemblyName>IconForge</AssemblyName>
-    <Product>IconForge</Product>
-    <AssemblyTitle>IconForge</AssemblyTitle>
+    <Product>Icon Forge</Product>
+    <AssemblyTitle>Icon Forge</AssemblyTitle>
     <Description>Turns one PNG into a full icon set for Windows and the web.</Description>
     <!-- The version is set in Directory.Build.props. -->
     <ApplicationIcon>app.ico</ApplicationIcon>

@@ -1,4 +1,4 @@
-"""Draws the IconForge icon: a white anvil with orange sparks on a tile graded from dark navy to
+"""Draws the Icon Forge icon: a white anvil with orange sparks on a tile graded from dark navy to
 blue, the colours of the app's title bar. Writes src/IconForge.Desktop/app.ico (every Windows size)
 and tools/app-512.png. Needs Python with Pillow:  python tools/make_icon.py"""
 from pathlib import Path

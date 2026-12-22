@@ -13,7 +13,7 @@ public partial class App : Application
 
     private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        MessageBox.Show(e.Exception.Message, "IconForge", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show(e.Exception.Message, "Icon Forge", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = MainWindow is { IsLoaded: true };
     }
 }
